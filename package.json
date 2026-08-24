@@ -1,0 +1,18 @@
+{
+  "name": "video-to-sound",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "description": "เว็บแปลงไฟล์วิดีโอเป็นไฟล์เสียง (MP3/M4A/WAV/FLAC/OGG/Opus) ด้วย ffmpeg",
+  "dependencies": {
+    "express": "^4.22.2",
+    "ffmpeg-static": "^5.3.0",
+    "multer": "^1.4.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

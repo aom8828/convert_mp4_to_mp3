@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video → Sound | แปลงวิดีโอเป็นไฟล์เสียง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="head">
+      <div class="logo" aria-hidden="true">🎧</div>
+      <div>
+        <h1>Video → Sound</h1>
+        <p class="sub">ดึงเสียงออกจากไฟล์วิดีโอ แปลงเป็น MP3 / M4A / WAV และอื่น ๆ — ประมวลผลในเครื่องคุณเอง ไม่อัปโหลดขึ้นคลาวด์</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="เลือกไฟล์วิดีโอ">
+        <input id="picker" type="file" accept="video/*,audio/*,.mkv,.flv,.ts,.m4v" multiple hidden />
+        <div class="drop-icon" aria-hidden="true">📁</div>
+        <p class="drop-title">ลากไฟล์วิดีโอมาวางที่นี่</p>
+        <p class="drop-hint">หรือคลิกเพื่อเลือกไฟล์ · MP4, MOV, MKV, AVI, WEBM, FLV … · ได้หลายไฟล์พร้อมกัน</p>
+      </div>
+
+      <div class="options">
+        <label class="field">
+          <span>รูปแบบไฟล์เสียง</span>
+          <select id="format">
+            <option value="mp3" selected>MP3 — ใช้ได้ทุกที่</option>
+            <option value="m4a">M4A (AAC) — คุณภาพดีที่ขนาดเท่ากัน</option>
+            <option value="opus">Opus — ไฟล์เล็กสุด</option>
+            <option value="ogg">OGG (Vorbis)</option>
+            <option value="wav">WAV — ไม่บีบอัด</option>
+            <option value="flac">FLAC — บีบอัดแบบไม่เสียคุณภาพ</option>
+          </select>
+        </label>
+
+        <label class="field" id="bitrateField">
+          <span>คุณภาพเสียง (บิตเรต)</span>
+          <select id="bitrate">
+            <option value="96">96 kbps — เสียงพูด</option>
+            <option value="128">128 kbps</option>
+            <option value="160">160 kbps</option>
+            <option value="192" selected>192 kbps — แนะนำ</option>
+            <option value="256">256 kbps</option>
+            <option value="320">320 kbps — สูงสุด</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input id="mono" type="checkbox" />
+          <span>รวมเป็นโมโน (ไฟล์เล็กลง เหมาะกับเสียงพูด)</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="convert" class="btn primary" disabled>แปลงไฟล์</button>
+        <button id="downloadAll" class="btn" hidden>ดาวน์โหลดทั้งหมด</button>
+        <button id="clear" class="btn ghost" hidden>ล้างรายการ</button>
+      </div>
+    </section>
+
+    <section id="listCard" class="card" hidden>
+      <h2 class="list-head">รายการไฟล์ <span id="count" class="count"></span></h2>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <p class="foot">ขับเคลื่อนด้วย ffmpeg · ไฟล์ชั่วคราวถูกลบอัตโนมัติหลังแปลงเสร็จ/ภายใน 1 ชั่วโมง</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
