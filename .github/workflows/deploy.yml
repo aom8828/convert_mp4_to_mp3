@@ -1,0 +1,26 @@
+name: Deploy
+
+on:
+  push:
+    tags: ['v*-deploy']
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  APP: convert-mp4-to-mp3
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          echo "$KNOWN" > ~/.ssh/known_hosts
+          ssh root@210.246.215.88 "$APP ${{ github.ref_name }}"
